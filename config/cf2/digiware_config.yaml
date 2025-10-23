@@ -1,0 +1,124 @@
+BACKBONE2D:
+  YOLOv8:
+    ver : m
+
+    PRETRAIN:
+      # n : weights/backbone2D/YOLOv8/v8_n.pth
+      # s : weights/10_oct_weights_from_trained_5_org/yolov8s_stores.pt
+      m : weights/New_Dataset_Train_22_10_25/v8_m.pth
+      # l : weights/backbone2D/YOLOv8/v8_l.pth
+      # x : weights/backbone2D/YOLOv8/v8_x.pth
+
+BACKBONE3D:
+
+  MOBILENET:
+    width_mult: 2.0
+
+    PRETRAIN:
+      width_mult_0.5x  : weights/backbone3D/mobilenet/kinetics_mobilenet_0.5x_RGB_16_best.pth
+      width_mult_1.0x  : weights/backbone3D/mobilenet/kinetics_mobilenet_1.0x_RGB_16_best.pth
+      width_mult_1.5x  : weights/backbone3D/mobilenet/kinetics_mobilenet_1.5x_RGB_16_best.pth
+      width_mult_2.0x  : weights/backbone3D/mobilenet/kinetics_mobilenet_2.0x_RGB_16_best.pth
+
+  MOBILENETv2:
+    width_mult: 1.0
+
+    PRETRAIN:
+      width_mult_0.2x  : weights/backbone3D/mobilenetv2/kinetics_mobilenetv2_0.2x_RGB_16_best.pth
+      width_mult_0.45x : weights/backbone3D/mobilenetv2/kinetics_mobilenetv2_0.45x_RGB_16_best.pth
+      width_mult_0.7x  : weights/backbone3D/mobilenetv2/kinetics_mobilenetv2_0.7x_RGB_16_best.pth
+      width_mult_1.0x  : weights/backbone3D/mobilenetv2/kinetics_mobilenetv2_1.0x_RGB_16_best.pth
+
+  SHUFFLENET:
+    width_mult: 2.0
+
+    PRETRAIN:
+      width_mult_0.5x  : weights/backbone3D/shufflenet/kinetics_shufflenet_0.5x_G3_RGB_16_best.pth
+      width_mult_1.0x  : weights/backbone3D/shufflenet/kinetics_shufflenet_1.0x_G3_RGB_16_best.pth
+      width_mult_1.5x  : weights/backbone3D/shufflenet/kinetics_shufflenet_1.5x_G3_RGB_16_best.pth
+      width_mult_2.0x  : weights/backbone3D/shufflenet/kinetics_shufflenet_2.0x_G3_RGB_16_best.pth
+
+  SHUFFLENETv2:
+    width_mult: 2.0
+
+    PRETRAIN:
+      width_mult_0.25x : weights/backbone3D/shufflenetv2/kinetics_shufflenetv2_0.25x_RGB_16_best.pth
+      width_mult_1.0x  : weights/backbone3D/shufflenetv2/kinetics_shufflenetv2_1.0x_RGB_16_best.pth
+      width_mult_1.5x  : weights/backbone3D/shufflenetv2/kinetics_shufflenetv2_1.5x_RGB_16_best.pth
+      width_mult_2.0x  : weights/backbone3D/shufflenetv2/kinetics_shufflenetv2_2.0x_RGB_16_best.pth
+      
+  I3D:
+    PRETRAIN:
+      default: weights/New_Dataset_Train_22_10_25/rgb_imagenet.pth
+  
+  RESNET:
+    ver : 101
+
+    PRETRAIN:
+      ver_18 : weights/backbone3D/resnet/kinetics_resnet_18_RGB_16_best.pth
+      ver_50 : weights/backbone3D/resnet/kinetics_resnet_50_RGB_16_best.pth
+      ver_101: weights/backbone3D/resnet/kinetics_resnet_101_RGB_16_best.pth
+
+  RESNEXT:
+    ver : 101
+
+    PRETRAIN:
+      ver_101 : weights/rgb_imagenet.pth
+
+LOSS:
+  TAL:
+    top_k  : 10
+    alpha  : 0.5
+    beta   : 6.0
+    radius : 2.5
+    soft_label : False
+
+    scale_cls_loss : 0.5
+    scale_box_loss : 7.5
+    scale_dfl_loss : 1.5
+
+  SIMOTA:
+    top_k  : 10
+    gamma  : 0.5
+    radius : 2.5
+    mode   : balance
+    soft_label : True
+
+    dynamic_k     : False
+    dynamic_top_k : 40
+
+    scale_cls_loss : 0.5
+    scale_box_loss : 7.5
+    scale_dfl_loss : 1.5
+
+config_path       : config/cf2/digiware_config.yaml
+dataset           : ucf_custom
+loss              : tal
+active_checker    : True
+num_classes       : 2
+backbone2D        : yolov8
+backbone3D        : i3d
+fusion_module     : CFAM
+mode              : decoupled
+interchannels     : [256, 256, 256]
+pretrain_path     : weights/New_Dataset_Train_22_10_25/ema_epoch_9.pth
+data_root         : /media/cv/47147876-7940-488e-acb2-0ebc8e3c3679/home/PIPLINE/YOWOv3_sir_mujtaba_TESTING/UCF24
+img_size          : 448
+clip_length       : 16
+batch_size        : 4 #previous 8
+num_workers       : 6
+acc_grad          : 16
+lr                : 0.001
+weight_decay      : 0.0005
+max_step_warmup   : 500
+adjustlr_schedule : [1, 2, 3, 4, 5]
+max_epoch         : 15
+lr_decay          : 0.5
+save_folder       : weights/New_Dataset_Train_22_10_25
+sampling_rate     : 1
+
+
+idx2name:
+  1  : normal
+  0  : pickitem
+
